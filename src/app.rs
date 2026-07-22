@@ -47,7 +47,6 @@ impl Component for App {
             Msg::RenderMermaid => {
                 if self.input.is_empty() {
                     self.mermaid_svg.clear();
-                    true
                 } else {
                     match mermaid_rs_renderer::render(&self.input) {
                         Ok(new_mermaid_svg) => {
@@ -57,9 +56,9 @@ impl Component for App {
                             self.mermaid_svg = e.to_string();
                         }
                     }
-
-                    true
                 }
+
+                true
             }
         }
     }
