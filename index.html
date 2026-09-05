@@ -10,22 +10,115 @@
     <!-- <link data-trunk rel="icon" href="favicon.ico" /> -->
     <link data-trunk rel="rust" href="Cargo.toml" data-wasm-opt="z">
     <style>
-        .flex-container {
-            display: flex;
-            flex-direction: row;
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: start;
             gap: 20px;
+            box-sizing: border-box;
             width: 100%;
-        }
-
-        .column {
-            flex: 1;
             padding: 15px;
         }
 
+        .pane {
+            min-width: 0;
+        }
+
+        .pane-editor {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .pane-diagram {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .pane-error {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .pane-examples {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
         @media (max-width: 768px) {
-            .flex-container {
-                flex-direction: column;
+            .layout {
+                grid-template-columns: 1fr;
             }
+
+            .pane {
+                grid-column: 1;
+                grid-row: auto;
+            }
+
+            .pane-editor {
+                order: 1;
+            }
+
+            .pane-error {
+                order: 2;
+            }
+
+            .pane-diagram {
+                order: 3;
+            }
+
+            .pane-examples {
+                order: 4;
+            }
+        }
+
+        .editor-input {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .error-panel {
+            padding: 10px 15px;
+            border: 1px solid #b00020;
+            border-left-width: 5px;
+            border-radius: 4px;
+            background: #fff2f2;
+            color: #b00020;
+        }
+
+        .error-panel h2 {
+            margin-top: 0;
+        }
+
+        .error-panel pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .examples-panel {
+            padding: 10px 15px;
+            border: 1px solid transparent;
+        }
+
+        .examples-panel h2 {
+            margin-top: 0;
+        }
+
+        .example h3 {
+            margin: 0 0 5px;
+            font-size: 1em;
+        }
+
+        .example pre {
+            box-sizing: border-box;
+            width: 100%;
+            margin: 0 0 15px;
+            padding: 10px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #f6f6f6;
         }
     </style>
 </head>
